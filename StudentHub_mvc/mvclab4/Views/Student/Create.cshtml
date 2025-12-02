@@ -1,0 +1,70 @@
+﻿
+@{
+    ViewData["Title"] = "Create";
+}
+@model Student
+<div class="container mt-4">
+    <h2 class="text-secondary mb-3">Add New Student</h2>
+    
+    <form asp-action="Create" method="post" class="shadow p-4 rounded bg-light">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label fw-bold">Name</label>
+            <input asp-for="Name" class="form-control" placeholder="Enter student name">
+            <span asp-validation-for="Name" class="text-danger"></span>
+
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Age" class="form-label fw-bold">Age</label>
+            <input asp-for="Age" class="form-control" placeholder="Enter age">
+            <span asp-validation-for="Age" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Address" class="form-label fw-bold">Address</label>
+            <input asp-for="Address" class="form-control" placeholder="Enter address">
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label fw-bold">Email</label>
+            <input asp-for="Email" class="form-control" placeholder="Enter Email">
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label fw-bold">Password</label>
+            <input asp-for="Password" class="form-control" placeholder="Enter password">
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="ConfirmPassword" class="form-label fw-bold">Confirmed password</label>
+            <input asp-for="ConfirmPassword" class="form-control" placeholder="Confirmed your password">
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="DeptId" class="form-label"></label>
+            <select asp-items="ViewBag.depts" asp-for="DeptId" class="form-control">
+            <option value="">--select Department--</option>
+               
+            </select>
+            <span asp-validation-for="DeptId" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a asp-controller="Student" asp-action="GetAll" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Back to List
+            </a>
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-check-circle"></i> Save Student
+            </button>
+        </div>
+    </form>
+</div>
+
+
+@section scripts {
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}

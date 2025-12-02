@@ -1,0 +1,51 @@
+﻿
+@{
+    ViewData["Title"] = "GetAll";
+}
+@model IEnumerable<Student>
+
+<div class="container mt-5">
+    <h2 class="mb-3 text-center text-secondary">Student List</h2>
+
+    <div class="mb-2 text-start">
+        <a asp-controller="Student" asp-action="Create" class="btn btn-secondary">
+            <i class="bi bi-plus-circle"></i> Add New Student
+        </a>
+    </div>
+
+    <table class="table table-striped table-hover shadow rounded">
+        <thead class="table-dark text-center">
+            <tr>
+                <th>@Html.DisplayNameFor(e => e.stdId)</th>
+                <th>@Html.DisplayNameFor(e => e.Name)</th>
+                <th>@Html.DisplayNameFor(e => e.Age)</th>
+                <th>@Html.DisplayNameFor(e => e.Address)</th>
+                <th>@Html.DisplayNameFor(e => e.Email)</th>
+                <th>@Html.DisplayNameFor(e => e.Password)</th>
+                <th>@Html.DisplayNameFor(e => e.Department)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody class="align-middle text-center">
+            @foreach (var std in Model)
+            {
+                <tr>
+                    <td>@std.stdId </td>
+                    <td>@std.Name</td>
+                    <td>@std.Age</td>
+                    <td>@std.Address</td>
+                    <td>@std.Email</td>
+                   <td>@std.Password</td>
+                    <td>@std.Department.DeptName</td>
+                    <td>
+                        <a asp-controller="Student" asp-action="Details" asp-route-Id="@std.stdId" class=" btn btn-secondary">Details</a>
+                        <a asp-controller="Student" asp-action="Edit" asp-route-Id="@std.stdId" class=" btn btn-success">Edit</a>
+                        <a asp-controller="Student" asp-action="Delete" asp-route-Id="@std.stdId" class=" btn btn-danger">Delete</a>
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

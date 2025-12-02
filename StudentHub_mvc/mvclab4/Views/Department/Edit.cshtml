@@ -1,0 +1,39 @@
+﻿
+@{
+    ViewData["Title"] = "Edit";
+}
+
+@model Department
+
+<div class="container mt-4">
+    <h2 class="text-secondary mb-3">Edit Department</h2>
+
+    <form asp-controller="Department" asp-action="Edit" method="post" class="shadow p-4 rounded bg-light">
+       
+        <input type="hidden" asp-for="DeptId" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="DeptName" class="form-label fw-bold"></label>
+            <input asp-for="DeptName" class="form-control" />
+            <span asp-validation-for="DeptName" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a asp-controller="Department" asp-action="GetAll" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Back to List
+            </a>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-pencil-square"></i> Update Department
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.js"></script>
+}
+
+

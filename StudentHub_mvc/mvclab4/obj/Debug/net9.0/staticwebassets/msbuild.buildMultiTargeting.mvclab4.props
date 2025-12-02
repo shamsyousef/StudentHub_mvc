@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\mvclab4.props" />
+</Project>

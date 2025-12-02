@@ -1,0 +1,33 @@
+﻿
+@{
+    ViewData["Title"] = "Delete";
+}
+@model Student
+
+<div class="container mt-4">
+    <h2 class="text-danger mb-3">Delete Student</h2>
+
+    <div class="card-body">
+        <h5 class="card-title">@Model.Name</h5>
+        <p class="card-text">
+            <strong>ID:</strong> @Model.stdId <br />
+            <strong>Age:</strong> @Model.Age <br />
+            <strong>Address:</strong> @Model.Address <br />
+            <strong>Email:</strong> @Model.Email <br />
+            <strong>Password:</strong> @Model.Password <br />
+            <strong>Confirm Password:</strong> @Model.ConfirmPassword <br />
+            <strong>Department:</strong> @Model.Department?.DeptName
+        </p>
+            <form asp-action="Delete" method="post">
+                <input type="hidden" name="id" value="@Model.stdId" />
+            <a asp-action="GetAll" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Cancel
+                </a>
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash"></i> Delete
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+

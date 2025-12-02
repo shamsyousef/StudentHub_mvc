@@ -1,0 +1,31 @@
+﻿
+@{
+    ViewData["Title"] = "Details";
+}
+@model Student
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-secondary text-white text-center">
+            🎓 Student Details
+        </div>
+        <div class="card-body text-center">
+            <h5 class="card-title">
+                @Html.DisplayFor(m => m.Name)
+            </h5>
+
+            <p class="card-text">
+                <strong>ID:</strong> @Html.DisplayFor(m => m.stdId) <br />
+                <strong>Age:</strong> @Html.DisplayFor(m => m.Age) <br />
+                <strong>Address:</strong> @Html.DisplayFor(m => m.Address) <br />
+                <strong>Email:</strong> @Html.DisplayFor(m => m.Email) <br />
+                <strong>Department:</strong> @Html.DisplayFor(m => m.Department.DeptName)
+            </p>
+            <a asp-controller="Student" asp-action="GetAll" class="btn btn-outline-secondary">
+                Back to List
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
